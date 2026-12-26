@@ -1,3 +1,6 @@
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const WS_BASE = (import.meta.env.VITE_WS_URL || '').replace(/\/+$/, '');
+
 const TOKEN_KEY = 'krikbuzz_token';
 const USER_KEY = 'krikbuzz_user';
 
@@ -30,7 +33,7 @@ async function apiFetch(path, { method = 'GET', body, token } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -77,7 +80,8 @@ export function createMatchSocket({ matchId, getLastSeq, onEvent, onStatus }) {
     if (closedByClient) return;
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const since = Math.max(0, Number(getLastSeq() || 0));
-    const url = `${protocol}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;
+    const wsRoot = WS_BASE || `${protocol}//${window.location.host}`;
+    const url = `${wsRoot}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;
 
     onStatus(attempt === 0 ? 'connecting' : 'reconnecting');
     ws = new WebSocket(url);
