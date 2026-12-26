@@ -8,7 +8,7 @@ export function Header({ matches, selectedMatchId, onSelectMatch, wsStatus, caug
         <div className="brand-group">
           <div className="brand-logo">
             <span aria-hidden="true">🏏</span>
-            <span>Krikbuzz</span>
+            <span>Krickbuzz</span>
             <span className="brand-badge">
               <span className="live-dot" aria-hidden="true" />
               LIVE
